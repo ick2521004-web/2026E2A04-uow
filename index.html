@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="海峡の景色、昼網の魚、城下町の時間。兵庫県明石市の魅力をめぐる旅の案内。">
+  <title>明石、海と時のまち。｜AKASHI TRAVEL NOTES</title>
+  <style>
+    :root {
+      --ink: #18383d;
+      --muted: #607679;
+      --paper: #f3f6f2;
+      --sea: #17616a;
+      --coral: #d94f38;
+      --line: rgba(23, 47, 54, .18);
+      --serif: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+      --sans: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      --mono: "SFMono-Regular", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; }
+    .wrap { width: min(1240px, calc(100% - 64px)); margin: 0 auto; }
+    .eyebrow { font: 500 11px var(--mono); letter-spacing: 0; text-transform: uppercase; }
+
+    .header { height: 74px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); position: relative; z-index: 2; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; }
+    .brand-mark { width: 30px; height: 30px; border: 1px solid var(--coral); color: var(--coral); display: grid; place-items: center; font: 500 12px var(--mono); }
+    .nav { display: flex; align-items: center; gap: 34px; font-size: 12px; }
+    .nav a { transition: color .2s ease; }
+    .nav a:not(.nav-cta) { position: relative; }
+    .nav a:not(.nav-cta)::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -7px; height: 1px; background: var(--coral); transition: right .2s ease; }
+    .nav a:not(.nav-cta):hover { color: var(--coral); }
+    .nav a:not(.nav-cta):hover::after { right: 0; }
+    .nav .nav-cta { padding: 10px 15px; border: 1px solid var(--ink); }
+
+    .hero { min-height: 640px; height: min(760px, calc(100svh - 74px)); max-height: 820px; position: relative; color: white; overflow: hidden; background: #355b61; }
+    .hero-scene { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, #d6a77f 0%, #7b9090 45%, #355c63 70%, #164957 100%); animation: image-arrive 1.2s ease-out both; }
+    .scene-sun { position: absolute; top: 19%; right: 21%; width: 96px; aspect-ratio: 1; border-radius: 50%; background: #e7b37f; box-shadow: 0 0 70px rgba(231,179,127,.3); }
+    .scene-water { position: absolute; inset: 62% 0 0; background: repeating-linear-gradient(176deg, transparent 0 17px, rgba(225,237,226,.23) 18px, transparent 19px 36px), linear-gradient(180deg, #527d7d, #174956); }
+    .bridge-cable { position: absolute; top: 43%; left: 13%; right: 13%; height: 24%; border-top: 2px solid rgba(248,239,219,.9); border-radius: 50% 50% 0 0; }
+    .bridge-tower { position: absolute; top: 34%; bottom: 28%; width: 8px; background: #e8dfcb; box-shadow: 0 0 14px rgba(17,48,54,.24); }
+    .bridge-tower::before, .bridge-tower::after { content: ""; position: absolute; left: -13px; width: 34px; height: 4px; background: inherit; }
+    .bridge-tower::before { top: 31%; }
+    .bridge-tower::after { top: 63%; }
+    .bridge-tower-a { left: 27%; }
+    .bridge-tower-b { left: 72%; }
+    .bridge-deck { position: absolute; top: 66%; left: 0; right: 0; height: 5px; background: #f0e5ce; box-shadow: 0 2px 8px rgba(17,48,54,.35); }
+    .bridge-deck::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 145px; background: repeating-linear-gradient(90deg, transparent 0 24px, rgba(240,229,206,.65) 25px 26px, transparent 27px 48px); }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14, 38, 44, .75) 0%, rgba(14, 38, 44, .4) 45%, rgba(14, 38, 44, .04) 100%), linear-gradient(0deg, rgba(14, 38, 44, .33), transparent 35%); }
+    .hero::before { content: "SETOUCHI  /  135°E"; position: absolute; z-index: 1; right: max(32px, calc((100vw - 1240px) / 2)); top: 50%; writing-mode: vertical-rl; font: 11px var(--mono); color: rgba(255,255,255,.9); }
+    .hero-inner { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0 0 36px 4%; animation: text-arrive .7s .12s both; }
+    .hero-kicker { display: flex; align-items: center; gap: 12px; color: #e9c9ad; }
+    .hero-kicker::before { content: ""; width: 34px; height: 1px; background: currentColor; }
+    h1 { margin: 26px 0 18px; font: 500 72px/1.45 var(--serif); letter-spacing: 0; }
+    .hero-copy { margin: 0; font-size: 14px; line-height: 2.2; letter-spacing: 0; }
+    .hero-bottom { position: absolute; z-index: 1; left: 0; right: 0; bottom: 28px; display: flex; justify-content: space-between; align-items: end; }
+    .hero-location { font: 11px var(--mono); letter-spacing: 0; }
+    .scroll-note { display: flex; align-items: center; gap: 12px; font: 10px var(--mono); letter-spacing: 0; }
+    .scroll-note::after { content: ""; width: 64px; height: 1px; background: white; }
+
+    .intro { padding: 118px 0 110px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 9%; align-items: start; }
+    .section-label { color: var(--coral); display: flex; align-items: center; gap: 10px; }
+    .section-label::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+    h2 { margin: 17px 0 0; font: 500 36px/1.6 var(--serif); }
+    .intro h2 { padding-left: 18px; border-left: 2px solid var(--coral); }
+    .intro-text { max-width: 580px; padding-top: 21px; color: #40585c; font-size: 14px; line-height: 2.25; }
+    .intro-text p { margin: 0 0 18px; }
+    .meridian { display: inline-flex; gap: 18px; align-items: center; padding-top: 10px; color: var(--sea); }
+    .meridian strong { font: 500 31px var(--mono); }
+    .meridian span { font-size: 11px; line-height: 1.8; }
+
+    .experiences { background: #e8efeb; padding: 93px 0 104px; border-top: 1px solid rgba(23, 47, 54, .08); border-bottom: 1px solid rgba(23, 47, 54, .08); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 38px; }
+    .section-head h2 { margin-top: 12px; }
+    .section-head > p { max-width: 285px; margin: 0 0 6px; color: var(--muted); font-size: 12px; line-height: 1.9; }
+    .feature-grid { display: grid; grid-template-columns: 1.1fr .9fr .9fr; gap: 18px; align-items: start; }
+    .feature { min-width: 0; }
+    .feature:nth-child(2) { margin-top: 56px; }
+    .feature:nth-child(3) { margin-top: 112px; }
+    .feature-art { height: 310px; position: relative; overflow: hidden; transition: filter .35s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+    .feature:hover .feature-art { filter: saturate(1.12); transform: scale(1.025); }
+    .feature:first-child .feature-art { height: 385px; }
+    .feature:nth-child(3) .feature-art { height: 270px; }
+    .art-bridge { background: linear-gradient(180deg, #e4b98e, #78918b 58%, #216878 58%); }
+    .art-bridge .art-sun { position: absolute; top: 13%; right: 15%; width: 60px; aspect-ratio: 1; border-radius: 50%; background: #f0d2a3; }
+    .art-bridge .art-water { position: absolute; inset: 67% 0 0; background: repeating-linear-gradient(176deg, transparent 0 14px, rgba(220,237,225,.45) 15px, transparent 16px 29px); }
+    .art-bridge .art-span { position: absolute; top: 44%; left: 9%; right: 9%; height: 20%; border-top: 2px solid #f7eedc; border-radius: 50% 50% 0 0; }
+    .art-bridge .art-tower { position: absolute; top: 32%; height: 37%; width: 6px; background: #f7eedc; }
+    .art-bridge .art-tower-one { left: 28%; }
+    .art-bridge .art-tower-two { left: 69%; }
+    .art-bridge .art-road { position: absolute; top: 64%; left: 0; right: 0; height: 4px; background: #f7eedc; }
+    .art-food { background: #d3b891; }
+    .art-food .food-plate { position: absolute; width: 66%; aspect-ratio: 1; left: 17%; top: 5%; border: 16px solid #f2e9d8; border-radius: 50%; background: #d9b866; box-shadow: 0 12px 26px rgba(59,47,33,.2); }
+    .art-food .food-ball { position: absolute; z-index: 1; width: 24%; aspect-ratio: 1; border: 5px solid #f6e8bf; border-radius: 50%; background: #eabf64; box-shadow: inset -6px -6px 0 rgba(155,99,49,.12); }
+    .art-food .food-ball-one { left: 29%; top: 26%; }
+    .art-food .food-ball-two { left: 48%; top: 22%; }
+    .art-food .food-ball-three { left: 39%; top: 46%; }
+    .art-castle { background: linear-gradient(180deg, #c0d0c7, #e2d5b7 74%, #71846f 74%); }
+    .art-castle .castle-keep { position: absolute; left: 38%; bottom: 19%; width: 26%; height: 44%; background: repeating-linear-gradient(90deg, transparent 0 17px, rgba(51,78,73,.55) 18px 22px, transparent 23px 34px), #f2eee0; clip-path: polygon(12% 100%, 12% 35%, 0 35%, 18% 0, 38% 25%, 50% 0, 70% 25%, 88% 0, 100% 35%, 88% 35%, 88% 100%); }
+    .art-castle .castle-tree { position: absolute; bottom: 14%; width: 21%; height: 42%; border-radius: 50% 50% 38% 38%; background: #496d59; }
+    .art-castle .castle-tree::after { content: ""; position: absolute; left: 45%; bottom: -19px; width: 12px; height: 29px; background: #625846; }
+    .art-castle .castle-tree-one { left: 12%; }
+    .art-castle .castle-tree-two { right: 10%; height: 50%; }
+    .feature-meta { display: flex; justify-content: space-between; margin-top: 16px; color: var(--coral); }
+    .feature-meta span:last-child { color: var(--muted); }
+    .feature h3 { margin: 8px 0 7px; font: 500 21px var(--serif); }
+    .feature p { margin: 0; color: #53686a; font-size: 12px; line-height: 1.9; }
+
+    .quiz-section { padding: 88px 0 96px; color: var(--paper); background: #173f45; }
+    .quiz-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 10%; align-items: start; }
+    .quiz-section .section-label { color: #f08a70; }
+    .quiz-section h2 { margin-top: 12px; font-size: 32px; }
+    .quiz-intro { max-width: 330px; color: #c1d3ce; font-size: 13px; line-height: 2; }
+    .quiz-game { border-top: 1px solid rgba(243,246,242,.3); padding-top: 18px; }
+    .quiz-status { display: flex; justify-content: space-between; gap: 16px; color: #c1d3ce; font: 11px var(--mono); }
+    .quiz-progress { height: 2px; margin: 13px 0 26px; background: rgba(243,246,242,.2); }
+    .quiz-progress-fill { height: 100%; width: 0; background: #f08a70; transition: width .3s ease; }
+    .quiz-question { min-height: 64px; margin: 0 0 20px; font: 500 20px/1.7 var(--serif); }
+    .quiz-question.is-title { color: #f08a70; font-size: 30px; }
+    .quiz-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .quiz-answer { min-height: 58px; padding: 14px 16px; border: 1px solid rgba(243,246,242,.35); background: transparent; color: var(--paper); text-align: left; font: 12px/1.7 var(--sans); cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
+    .quiz-answer:hover:not(:disabled) { border-color: #f08a70; transform: translateY(-2px); }
+    .quiz-answer:disabled { cursor: default; }
+    .quiz-answer.is-correct { border-color: #a9d2b2; background: rgba(169,210,178,.15); }
+    .quiz-answer.is-wrong { border-color: #f08a70; background: rgba(240,138,112,.15); }
+    .quiz-feedback { min-height: 52px; margin: 16px 0 0; color: #d3e2dd; font-size: 12px; line-height: 1.9; }
+    .quiz-next { min-height: 42px; padding: 0 16px; border: 1px solid #f08a70; background: #f08a70; color: #173f45; font: 500 12px var(--sans); cursor: pointer; }
+    .quiz-next:hover { background: transparent; color: var(--paper); }
+    .quiz-next[hidden] { display: none; }
+
+    .route { padding: 101px 0 108px; }
+    .route-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 10%; }
+    .route h2 { margin-bottom: 14px; }
+    .route-intro { max-width: 340px; color: var(--muted); font-size: 13px; line-height: 2; }
+    .route-list { border-top: 1px solid var(--line); }
+    .route-item { display: grid; grid-template-columns: 78px 1fr auto; gap: 20px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .route-time { color: var(--coral); font: 11px var(--mono); }
+    .route-item h3 { margin: 0 0 4px; font: 500 16px var(--serif); }
+    .route-item p { margin: 0; color: var(--muted); font-size: 11px; }
+    .route-arrow { color: var(--sea); font: 18px var(--mono); }
+    .route-link { display: inline-flex; gap: 14px; align-items: center; margin-top: 28px; font-size: 12px; border-bottom: 1px solid var(--coral); padding-bottom: 8px; }
+
+    .closing { min-height: 310px; position: relative; overflow: hidden; display: grid; place-items: center; text-align: center; color: white; background: var(--sea); }
+    .closing::before, .closing::after { content: ""; position: absolute; width: 390px; height: 390px; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; }
+    .closing::before { left: -180px; top: -180px; }
+    .closing::after { right: -110px; bottom: -270px; width: 520px; height: 520px; }
+    .closing-inner { position: relative; z-index: 1; padding: 56px 24px; }
+    .closing .eyebrow { color: #b7d3cb; }
+    .closing h2 { margin: 13px 0 21px; font-size: 31px; }
+    .closing a { display: inline-flex; gap: 14px; align-items: center; border: 1px solid rgba(255,255,255,.7); padding: 12px 19px; font-size: 12px; transition: background .2s, color .2s; }
+    .closing a:hover { background: white; color: var(--sea); }
+    footer { padding: 22px 0; background: #153f48; color: #d7e3df; font-size: 10px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    .credits { max-width: 660px; text-align: right; line-height: 1.8; color: #b7cbc5; }
+
+    @keyframes image-arrive { from { transform: scale(1.045); } to { transform: scale(1); } }
+    @keyframes text-arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 40px, 560px); }
+      .header { height: 64px; }
+      .nav { gap: 17px; }
+      .nav a:not(.nav-cta) { display: none; }
+      .nav .nav-cta { padding: 9px 11px; font-size: 11px; }
+      .hero { height: min(700px, calc(100svh - 64px)); min-height: 570px; }
+      .hero::after { background: linear-gradient(90deg, rgba(14,38,44,.68), rgba(14,38,44,.18)), linear-gradient(0deg, rgba(14,38,44,.36), transparent 50%); }
+      .hero-inner { padding-bottom: 22px; }
+      .hero::before { right: 20px; font-size: 9px; }
+      .hero-inner { padding-left: 0; }
+      h1 { font-size: 50px; line-height: 1.5; }
+      .hero-copy { font-size: 12px; }
+      .intro { padding: 76px 0; grid-template-columns: 1fr; gap: 12px; }
+      .intro h2, .section-head h2, .route h2 { font-size: 30px; }
+      .intro h2 { padding-left: 13px; }
+      .intro-text { padding-top: 4px; }
+      .experiences { padding: 70px 0; }
+      .section-head { display: block; margin-bottom: 28px; }
+      .section-head > p { margin-top: 12px; }
+      .feature-grid { grid-template-columns: 1fr 1fr; gap: 28px 14px; }
+      .feature:nth-child(2), .feature:nth-child(3) { margin-top: 0; }
+      .feature:first-child { grid-column: 1 / -1; }
+      .feature:first-child .feature-art { height: 300px; }
+      .feature-art, .feature:nth-child(3) .feature-art { height: 190px; }
+      .feature h3 { font-size: 18px; }
+      .feature p { font-size: 11px; }
+      .quiz-section { padding: 70px 0; }
+      .quiz-layout { grid-template-columns: 1fr; gap: 24px; }
+      .quiz-section h2 { font-size: 28px; }
+      .quiz-question { font-size: 18px; }
+      .quiz-question.is-title { font-size: 25px; }
+      .quiz-answers { grid-template-columns: 1fr; }
+      .route { padding: 76px 0; }
+      .route-layout { grid-template-columns: 1fr; gap: 28px; }
+      .route-item { grid-template-columns: 60px 1fr auto; gap: 12px; }
+      .closing { min-height: 275px; }
+      .closing h2 { font-size: 25px; }
+      .footer-inner { align-items: start; flex-direction: column; }
+      .credits { text-align: left; }
+    }
+    @media (max-width: 400px) { h1 { font-size: 44px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="header wrap">
+    <a class="brand" href="#top" aria-label="明石、海と時のまち。トップへ">
+      <span class="brand-mark">明石</span><span>AKASHI TRAVEL NOTES</span>
+    </a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="#about">明石について</a>
+      <a href="#discover">見どころ</a>
+      <a href="#route">モデルコース</a>
+      <a class="nav-cta" href="#quiz">明石クイズ ↓</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-scene" role="img" aria-label="明石海峡大橋と瀬戸内海を描いたオリジナルイラスト">
+        <span class="scene-sun" aria-hidden="true"></span>
+        <span class="scene-water" aria-hidden="true"></span>
+        <span class="bridge-cable" aria-hidden="true"></span>
+        <span class="bridge-tower bridge-tower-a" aria-hidden="true"></span>
+        <span class="bridge-tower bridge-tower-b" aria-hidden="true"></span>
+        <span class="bridge-deck" aria-hidden="true"></span>
+      </div>
+      <div class="hero-inner wrap">
+        <div class="hero-kicker eyebrow">Hyogo, Japan / Seto Inland Sea</div>
+        <h1 id="hero-title">明石、<br>海と時のまち。</h1>
+        <p class="hero-copy">潮の香りに誘われて、<br>まだ知らない明石を歩こう。</p>
+        <div class="hero-bottom">
+          <span class="hero-location">34°38′N  /  135°00′E</span>
+          <span class="scroll-note">SCROLL TO DISCOVER</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro wrap" id="about">
+      <div>
+        <div class="section-label eyebrow">A city by the strait</div>
+        <h2>海峡のまちには、<br>暮らしの宝物がある。</h2>
+      </div>
+      <div class="intro-text">
+        <p>瀬戸内の穏やかな海と、行き交う船。明石には、海のそばで育まれてきた食と、城下町の面影が息づいています。</p>
+        <p>東経135度の日本標準時子午線が通るまちとして知られ、駅から海辺へも気軽に歩ける距離。急がず、寄り道しながら味わいたい場所です。</p>
+        <div class="meridian"><strong>135°</strong><span>東経135度<br>日本標準時子午線のまち</span></div>
+      </div>
+    </section>
+
+    <section class="experiences" id="discover">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-label eyebrow">Find your Akashi</div>
+            <h2>明石を味わう、3つの寄り道。</h2>
+          </div>
+          <p>海の景色も、旬の味も、町の歴史も。<br>歩くたびに、明石らしさに出会えます。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="feature-art art-bridge" role="img" aria-label="明石海峡大橋を描いたオリジナル図版">
+              <span class="art-sun" aria-hidden="true"></span><span class="art-water" aria-hidden="true"></span><span class="art-span" aria-hidden="true"></span><span class="art-tower art-tower-one" aria-hidden="true"></span><span class="art-tower art-tower-two" aria-hidden="true"></span><span class="art-road" aria-hidden="true"></span>
+            </div>
+            <div class="feature-meta eyebrow"><span>01 / THE SEA</span><span>海峡</span></div>
+            <h3>海を渡る、橋の景色。</h3>
+            <p>明石海峡を行き交う船と、空へ伸びる大橋。海辺を歩けば、時間を忘れる眺めが広がります。</p>
+          </article>
+          <article class="feature">
+            <div class="feature-art art-food" role="img" aria-label="明石焼をイメージしたオリジナル図版">
+              <span class="food-plate" aria-hidden="true"></span><span class="food-ball food-ball-one" aria-hidden="true"></span><span class="food-ball food-ball-two" aria-hidden="true"></span><span class="food-ball food-ball-three" aria-hidden="true"></span>
+            </div>
+            <div class="feature-meta eyebrow"><span>02 / THE TASTE</span><span>魚の棚</span></div>
+            <h3>昼網の魚と、明石焼。</h3>
+            <p>魚の棚商店街で旬の魚を眺めたら、だしに浸して味わう明石焼もぜひ。食べ歩きが楽しい町です。</p>
+          </article>
+          <article class="feature">
+            <div class="feature-art art-castle" role="img" aria-label="明石城と緑を描いたオリジナル図版">
+              <span class="castle-tree castle-tree-one" aria-hidden="true"></span><span class="castle-keep" aria-hidden="true"></span><span class="castle-tree castle-tree-two" aria-hidden="true"></span>
+            </div>
+            <div class="feature-meta eyebrow"><span>03 / THE HISTORY</span><span>城下町</span></div>
+            <h3>緑のなかに、城の記憶。</h3>
+            <p>明石公園に残る城跡を訪ねて、木陰をゆっくり散策。駅近くで、歴史と自然に出会えます。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="quiz-section" id="quiz" aria-labelledby="quiz-title">
+      <div class="quiz-layout wrap">
+        <div>
+          <div class="section-label eyebrow">A little Akashi quiz</div>
+          <h2 id="quiz-title">明石のこと、<br>どれくらい知ってる？</h2>
+          <p class="quiz-intro">明石にまつわる30問から、毎回10問を出題。答えを選んで、明石通を目指そう。</p>
+        </div>
+        <div class="quiz-game" aria-live="polite">
+          <div class="quiz-status"><span id="quiz-count">QUESTION 01 / 10</span><span id="quiz-score">SCORE 0</span></div>
+          <div class="quiz-progress" aria-hidden="true"><div class="quiz-progress-fill" id="quiz-progress"></div></div>
+          <p class="quiz-question" id="quiz-question"></p>
+          <div class="quiz-answers" id="quiz-answers"></div>
+          <p class="quiz-feedback" id="quiz-feedback"></p>
+          <button class="quiz-next" id="quiz-next" type="button" hidden>次の問題へ</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="route wrap" id="route">
+      <div class="route-layout">
+        <div>
+          <div class="section-label eyebrow">A day in Akashi</div>
+          <h2>駅からはじまる、<br>海辺の半日。</h2>
+          <p class="route-intro">歩いて、食べて、ひと休み。明石駅を起点に、町の魅力をゆっくり楽しむコースです。</p>
+        </div>
+        <div>
+          <div class="route-list">
+            <article class="route-item"><span class="route-time"></span><div><h3>明石公園</h3><p>城跡と緑の園内を散策</p></div><span class="route-arrow">↗</span></article>
+            <article class="route-item"><span class="route-time"></span><div><h3>魚の棚商店街</h3><p>明石焼と、昼網の魚を味わう</p></div><span class="route-arrow">↗</span></article>
+            <article class="route-item"><span class="route-time"></span><div><h3>海辺をのんびり</h3><p>海峡の風と船の景色を楽しむ</p></div><span class="route-arrow">↗</span></article>
+          </div>
+          <a class="route-link" href="#discover">見どころをもう一度見る <span>↑</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="closing-inner">
+        <div class="eyebrow">A little closer to the sea</div>
+        <h2>次の休日は、明石へ。</h2>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner wrap">
+      <span>AKASHI TRAVEL NOTES / 明石、海と時のまち。</span>
+      <span class="credits">写真・図版: このページのために作成したオリジナルイラスト</span>
+    </div>
+  </footer>
+  <script>
+    const questionBank = [
+      {
+        question: "明石焼（玉子焼）は、何につけて食べる？",
+        answers: ["だし", "しょうゆ", "黒蜜", "ポン酢"],
+        correct: 0,
+        explanation: "正解はだし。ふわふわの玉子焼を、あたたかいだしにつけていただきます。"
+      },
+      {
+        question: "日本標準時の基準となる子午線は、東経何度？",
+        answers: ["東経120度", "東経135度", "東経140度", "東経150度"],
+        correct: 1,
+        explanation: "正解は東経135度。明石市を通る子午線が、日本標準時の基準です。"
+      },
+      {
+        question: "魚の棚商店街で親しまれる「昼網」の魅力は？",
+        answers: ["朝に揚がった魚が昼ごろ店頭に並ぶ", "夜だけ開く魚市場", "魚を使ったお菓子の市", "船の上で食べる料理"],
+        correct: 0,
+        explanation: "正解は、朝に揚がった魚が昼ごろ並ぶこと。明石の新鮮な魚に出会えます。"
+      },
+      {
+        question: "明石市がある都道府県は？",
+        answers: ["大阪府", "岡山県", "兵庫県", "京都府"],
+        correct: 2,
+        explanation: "正解は兵庫県。明石市は兵庫県の南部、瀬戸内海に面しています。"
+      },
+      {
+        question: "明石海峡大橋が結んでいるのは、神戸市とどこ？",
+        answers: ["淡路島", "小豆島", "家島", "四国"],
+        correct: 0,
+        explanation: "正解は淡路島。明石海峡大橋は神戸市と淡路島を結んでいます。"
+      },
+      {
+        question: "明石の名物として知られる、海の幸は？",
+        answers: ["わかさぎ", "明石だこ", "しじみ", "鮭"],
+        correct: 1,
+        explanation: "正解は明石だこ。潮の流れが速い明石海峡で育つたこは、名物のひとつです。"
+      },
+      {
+        question: "明石の名物「玉子焼」の別の呼び名は？",
+        answers: ["たこせん", "明石焼", "だし巻き", "たこ饅頭"],
+        correct: 1,
+        explanation: "正解は明石焼。地元では玉子焼とも呼ばれ、だしにつけて味わいます。"
+      },
+      {
+        question: "明石市の南側に広がる海は？",
+        answers: ["日本海", "太平洋", "瀬戸内海", "オホーツク海"],
+        correct: 2,
+        explanation: "正解は瀬戸内海。明石は穏やかな海峡の景色に親しめるまちです。"
+      },
+      {
+        question: "魚の棚商店街の読み方は？",
+        answers: ["うおのたな", "さかなのだな", "うおのたなばた", "ぎょのたな"],
+        correct: 0,
+        explanation: "正解は「うおのたな」。地元で親しまれている魚の商店街です。"
+      },
+      {
+        question: "東経135度の子午線にちなんだ明石の愛称は？",
+        answers: ["山のまち", "時のまち", "花のまち", "橋のまち"],
+        correct: 1,
+        explanation: "正解は「時のまち」。日本標準時の基準となる子午線が通っています。"
+      },
+      {
+        question: "明石市立天文科学館で楽しめる施設は？",
+        answers: ["水族館", "植物園", "プラネタリウム", "動物園"],
+        correct: 2,
+        explanation: "正解はプラネタリウム。時と宇宙をテーマにした明石の科学館です。"
+      },
+      {
+        question: "明石公園を訪ねると出会える歴史スポットは？",
+        answers: ["明石城跡", "姫路城", "大阪城", "竹田城跡"],
+        correct: 0,
+        explanation: "正解は明石城跡。明石公園は城跡のある緑豊かな公園です。"
+      },
+      {
+        question: "明石の名産として知られる海藻は？",
+        answers: ["明石のり", "昆布", "もずく", "ひじき"],
+        correct: 0,
+        explanation: "正解は明石のり。明石の海で育まれる、地域の特産品です。"
+      },
+      {
+        question: "明石海峡大橋がまたいでいる海峡は？",
+        answers: ["鳴門海峡", "明石海峡", "関門海峡", "紀淡海峡"],
+        correct: 1,
+        explanation: "正解は明石海峡。橋の名前にもなっている海峡を渡ります。"
+      },
+      {
+        question: "明石市立天文科学館の塔で時を知らせるものは？",
+        answers: ["大きな時計", "風車", "鐘楼", "日時計"],
+        correct: 0,
+        explanation: "正解は大きな時計。子午線のまちを象徴する科学館の時計塔です。"
+      },
+      {
+        question: "明石駅に乗り入れている鉄道会社は？",
+        answers: ["JR西日本", "JR東日本", "阪急電鉄", "近畿日本鉄道"],
+        correct: 0,
+        explanation: "正解はJR西日本。明石駅から魚の棚商店街や明石公園へ歩いて行けます。"
+      },
+      {
+        question: "明石焼の生地の特徴は？",
+        answers: ["卵をたっぷり使う", "そば粉だけで作る", "餅を練り込む", "生地を使わない"],
+        correct: 0,
+        explanation: "正解は卵をたっぷり使うこと。ふんわりした食感が明石焼の魅力です。"
+      },
+      {
+        question: "魚の棚商店街で出会えるものは？",
+        answers: ["新鮮な魚介", "高原野菜だけ", "輸入家具", "スキー用品"],
+        correct: 0,
+        explanation: "正解は新鮮な魚介。鮮魚や練り製品など、海のまちらしい店が並びます。"
+      },
+      {
+        question: "明石の魚介を味わうとき、明石焼と一緒に楽しみたいものは？",
+        answers: ["山菜", "旬の魚", "乳製品", "そば"],
+        correct: 1,
+        explanation: "正解は旬の魚。明石の海でとれる魚介も、まち歩きのお楽しみです。"
+      },
+      {
+        question: "明石市立天文科学館が開館した年は？",
+        answers: ["1950年", "1960年", "1970年", "1980年"],
+        correct: 1,
+        explanation: "正解は1960年。東経135度の子午線上に建つ科学館です。"
+      },
+      {
+        question: "明石公園で季節の散策を楽しむなら、春に見頃を迎える花は？",
+        answers: ["桜", "ひまわり", "コスモス", "水仙"],
+        correct: 0,
+        explanation: "正解は桜。明石公園は桜の名所としても知られています。"
+      },
+      {
+        question: "明石のたこが育つ海の特徴として知られるのは？",
+        answers: ["潮の流れが速い", "一年中凍っている", "淡水だけが流れる", "波がまったくない"],
+        correct: 0,
+        explanation: "正解は潮の流れが速いこと。明石海峡の潮流が、たこの育つ環境をつくります。"
+      },
+      {
+        question: "明石公園は、どんな場所に整備された公園？",
+        answers: ["明石城跡", "港の埋立地", "旧競馬場", "山頂の寺院跡"],
+        correct: 0,
+        explanation: "正解は明石城跡。園内を歩きながら、城の歴史にも触れられます。"
+      },
+      {
+        question: "明石のまちを通る東経135度の線を何と呼ぶ？",
+        answers: ["赤道", "子午線", "日付変更線", "回帰線"],
+        correct: 1,
+        explanation: "正解は子午線。南北に地球を結ぶ経線のうち、東経135度の線です。"
+      },
+      {
+        question: "明石市の東側に隣接する市は？",
+        answers: ["神戸市", "豊岡市", "西宮市", "赤穂市"],
+        correct: 0,
+        explanation: "正解は神戸市。明石市は兵庫県南部で神戸市の西側に位置します。"
+      },
+      {
+        question: "明石のまち歩きで、海峡の景色を楽しめる場所は？",
+        answers: ["海辺", "高原の牧場", "火山の山頂", "砂漠"],
+        correct: 0,
+        explanation: "正解は海辺。海峡を行き交う船や橋を眺めながら散策できます。"
+      },
+      {
+        question: "明石の名物・明石焼に欠かせない具材は？",
+        answers: ["たこ", "牛肉", "栗", "りんご"],
+        correct: 0,
+        explanation: "正解はたこ。明石だこを使った玉子焼は、まちを代表する味です。"
+      },
+      {
+        question: "明石城を築いたのは、江戸時代のどの時期？",
+        answers: ["江戸時代初期", "江戸時代末期", "明治時代", "昭和時代"],
+        correct: 0,
+        explanation: "正解は江戸時代初期。明石城は1619年に築城が始まりました。"
+      },
+      {
+        question: "明石の海の幸とともに親しまれる、明石の名物料理は？",
+        answers: ["明石焼", "きりたんぽ", "ほうとう", "皿うどん"],
+        correct: 0,
+        explanation: "正解は明石焼。魚介のまちを訪れたら、ぜひ味わいたい一品です。"
+      },
+      {
+        question: "明石市立天文科学館で学べるテーマは？",
+        answers: ["時と宇宙", "自動車と道路", "農業と稲作", "染織と服飾"],
+        correct: 0,
+        explanation: "正解は時と宇宙。プラネタリウムや展示を通じて天文を楽しめます。"
+      }
+    ];
+
+    const quizCount = document.getElementById("quiz-count");
+    const quizScore = document.getElementById("quiz-score");
+    const quizProgress = document.getElementById("quiz-progress");
+    const quizQuestion = document.getElementById("quiz-question");
+    const quizAnswers = document.getElementById("quiz-answers");
+    const quizFeedback = document.getElementById("quiz-feedback");
+    const quizNext = document.getElementById("quiz-next");
+    let quizQuestions = [];
+    let questionIndex = 0;
+    let score = 0;
+    let answered = false;
+    let showingResult = false;
+
+    function startQuiz() {
+      const shuffledQuestions = [...questionBank];
+      for (let index = shuffledQuestions.length - 1; index > 0; index -= 1) {
+        const swapIndex = Math.floor(Math.random() * (index + 1));
+        [shuffledQuestions[index], shuffledQuestions[swapIndex]] = [shuffledQuestions[swapIndex], shuffledQuestions[index]];
+      }
+      quizQuestions = shuffledQuestions.slice(0, 10);
+      questionIndex = 0;
+      score = 0;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const current = quizQuestions[questionIndex];
+      answered = false;
+      showingResult = false;
+      quizQuestion.classList.remove("is-title");
+      quizCount.textContent = `QUESTION ${String(questionIndex + 1).padStart(2, "0")} / ${String(quizQuestions.length).padStart(2, "0")}`;
+      quizScore.textContent = `SCORE ${score}`;
+      quizProgress.style.width = `${(questionIndex / quizQuestions.length) * 100}%`;
+      quizQuestion.textContent = current.question;
+      quizFeedback.textContent = "";
+      quizAnswers.replaceChildren();
+      current.answers.forEach((answer, answerIndex) => {
+        const button = document.createElement("button");
+        button.className = "quiz-answer";
+        button.type = "button";
+        button.textContent = answer;
+        button.addEventListener("click", () => chooseAnswer(answerIndex));
+        quizAnswers.append(button);
+      });
+      quizNext.textContent = questionIndex === quizQuestions.length - 1 ? "結果を見る" : "次の問題へ";
+      quizNext.hidden = true;
+    }
+
+    function chooseAnswer(answerIndex) {
+      if (answered) return;
+      answered = true;
+      const current = quizQuestions[questionIndex];
+      const buttons = quizAnswers.querySelectorAll("button");
+      buttons.forEach((button, index) => {
+        button.disabled = true;
+        if (index === current.correct) button.classList.add("is-correct");
+        if (index === answerIndex && index !== current.correct) button.classList.add("is-wrong");
+      });
+      if (answerIndex === current.correct) score += 1;
+      quizScore.textContent = `SCORE ${score}`;
+      quizFeedback.textContent = current.explanation;
+      quizNext.hidden = false;
+    }
+
+    function showResult() {
+      showingResult = true;
+      const accuracy = Math.round((score / quizQuestions.length) * 100);
+      const title = accuracy === 100
+        ? "海峡の覇者"
+        : accuracy >= 80
+          ? "明石の目利き"
+          : accuracy >= 60
+            ? "潮風の案内人"
+            : "明石探訪の旅人";
+      quizCount.textContent = "RESULT";
+      quizProgress.style.width = "100%";
+      quizQuestion.textContent = title;
+      quizQuestion.classList.add("is-title");
+      quizAnswers.replaceChildren();
+      quizFeedback.textContent = `${quizQuestions.length}問中 ${score}問正解、正解率 ${accuracy}%。称号を胸に、明石のまちを歩いてみよう。`;
+      quizNext.textContent = "もう一度挑戦";
+      quizNext.hidden = false;
+    }
+
+    quizNext.addEventListener("click", () => {
+      if (showingResult) {
+        startQuiz();
+      } else if (questionIndex === quizQuestions.length - 1) {
+        showResult();
+      } else {
+        questionIndex += 1;
+        renderQuestion();
+      }
+    });
+
+    startQuiz();
+  </script>
+</body>
+</html>
